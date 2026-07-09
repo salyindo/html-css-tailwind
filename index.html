@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajouter conducteur</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --couleur-fond-page: #18181b;
+    --couleur-fond-carte: #ffffff;
+    --couleur-primaire: #3730a3;
+    --couleur-primaire-survol: #2e2a8c;
+    --couleur-texte: #18181b;
+    --couleur-texte-clair: #9ca3af;
+    --couleur-bordure: #e5e7eb;
+    --couleur-avatar: #d9d9d9;
+    --rayon-carte: 16px;
+    --rayon-champ: 8px;
+  }
+
+  body {
+    background-color: var(--couleur-fond-page);
+  }
+
+  .carte {
+    background-color: var(--couleur-fond-carte);
+    border-radius: var(--rayon-carte);
+    border: 1px solid var(--couleur-bordure);
+  }
+
+  .avatar {
+    background-color: var(--couleur-avatar);
+  }
+
+  .champ {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-champ);
+    color: var(--couleur-texte);
+  }
+
+  .champ::placeholder {
+    color: var(--couleur-texte-clair);
+  }
+
+  .champ:focus {
+    outline: none;
+    border-color: var(--couleur-primaire);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--couleur-primaire) 15%, transparent);
+  }
+
+  .bouton-principal {
+    background-color: var(--couleur-primaire);
+    color: #ffffff;
+    border-radius: var(--rayon-champ);
+    transition: background-color 0.15s ease;
+  }
+
+  .bouton-principal:hover {
+    background-color: var(--couleur-primaire-survol);
+  }
+
+  .etiquette {
+    color: var(--couleur-texte);
+  }
+</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+  <div class="carte w-full max-w-sm p-8">
+
+    <h1 class="text-lg font-semibold text-center mb-6" style="color: var(--couleur-texte);">
+      Ajouter conducteur
+    </h1>
+
+    <div class="flex justify-center mb-6">
+      <div class="avatar w-20 h-20 rounded-full"></div>
+    </div>
+
+    <form class="space-y-4">
+
+      <div>
+        <label class="etiquette block text-sm font-medium mb-1" for="nom">Nom complet</label>
+        <input
+          id="nom"
+          type="text"
+          placeholder="Entrez le nom"
+          class="champ w-full px-3 py-2 text-sm"
+        >
+      </div>
+
+      <div>
+        <label class="etiquette block text-sm font-medium mb-1" for="telephone">Téléphone</label>
+        <input
+          id="telephone"
+          type="tel"
+          placeholder="Entrez le numéro"
+          class="champ w-full px-3 py-2 text-sm"
+        >
+      </div>
+
+      <div>
+        <label class="etiquette block text-sm font-medium mb-1" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Entrez votre mail"
+          class="champ w-full px-3 py-2 text-sm"
+        >
+      </div>
+
+      <div>
+        <label class="etiquette block text-sm font-medium mb-1" for="permis">Numéro de permis</label>
+        <input
+          id="permis"
+          type="text"
+          placeholder="Entrez votre numéro de permis"
+          class="champ w-full px-3 py-2 text-sm"
+        >
+      </div>
+
+      <button type="submit" class="bouton-principal w-full py-2.5 text-sm font-medium mt-2">
+        Enregistrer conducteur
+      </button>
+
+    </form>
+  </div>
+
+</body>
+</html>
